@@ -35,7 +35,6 @@ import io.spine.code.proto.FieldDeclaration;
 import io.spine.validate.ComparableNumber;
 
 import static com.google.common.base.Preconditions.checkState;
-import static com.google.common.collect.BoundType.CLOSED;
 import static io.spine.util.Exceptions.newIllegalArgumentException;
 
 /**
@@ -98,6 +97,6 @@ public abstract class RangedConstraint<@ImmutableTypeParameter T> extends FieldC
     protected abstract String compileErrorMessage(Range<ComparableNumber> range);
 
     static String orEqualTo(BoundType type) {
-        return type == CLOSED ? OR_EQUAL_TO : "";
+        return type == BoundType.CLOSED ? OR_EQUAL_TO : "";
     }
 }

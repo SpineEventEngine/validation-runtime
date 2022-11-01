@@ -80,7 +80,7 @@ public interface FieldAwareMessage extends Message {
             var equals = Objects.equals(actual, value);
             checkArgument(equals, "" +
                     "`readValue(field)` is implemented incorrectly for the `%s` field in `%s`",
-                          field, getClass());
+                                        field, getClass());
         }
         return true;
     }

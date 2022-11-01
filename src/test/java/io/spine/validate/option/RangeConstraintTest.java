@@ -111,7 +111,7 @@ class RangeConstraintTest {
                                      ImmutableSet.of('[', '('),
                                      ImmutableSet.of(']', ')'));
         var closedWithSameNumber = arguments("(0..0)");
-        return Sets.union(leftGreaterThanRight, ImmutableSet.of(closedWithSameNumber));
+        return union(leftGreaterThanRight, ImmutableSet.of(closedWithSameNumber));
     }
 
     private static ImmutableSet<Arguments>

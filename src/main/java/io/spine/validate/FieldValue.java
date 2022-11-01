@@ -194,8 +194,8 @@ public final class FieldValue {
      */
     public Object singleValue() {
         checkState(!values.isEmpty(),
-                   "Unable to get the first element of an empty collection for the field `%s`.",
-                   declaration());
+                                 "Unable to get the first element of an empty collection for the field `%s`.",
+                                 declaration());
         return values.get(0);
     }
 

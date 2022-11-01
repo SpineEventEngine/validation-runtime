@@ -62,7 +62,7 @@ public final class RequiredFieldConstraint implements Constraint {
 
     @Override
     public String errorMessage(FieldContext field) {
-        return format("Field named `%s` is not found.", field.targetDeclaration());
+        return String.format("Field named `%s` is not found.", field.targetDeclaration());
     }
 
     @Override

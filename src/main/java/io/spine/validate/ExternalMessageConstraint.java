@@ -166,14 +166,14 @@ final class ExternalMessageConstraint {
                 var msg = "The external constraint '%s' declares the field `%s`, " +
                         "which was not found in the `%s` message.";
                 throw newIllegalStateException(msg, constraint.getFullName(),
-                                               fieldName, targetType.getName());
+                                                          fieldName, targetType.getName());
             }
 
             var isCorrectType = constraintField.getJavaType() == targetField.getJavaType();
             if (!isCorrectType) {
                 var errMsg = "`%s` must be of type `%s`.";
                 throw newIllegalStateException(errMsg, constraintField.getFullName(),
-                                               targetField.getJavaType());
+                                                          targetField.getJavaType());
             }
         }
     }

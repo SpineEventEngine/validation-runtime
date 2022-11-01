@@ -205,7 +205,7 @@ public final class Validate {
                     return !field.isDefault(fieldValue);
                 })
                 .map(Validate::violatedSetOnce)
-                .collect(toImmutableSet());
+                .collect(ImmutableSet.toImmutableSet());
         return violations;
     }
 

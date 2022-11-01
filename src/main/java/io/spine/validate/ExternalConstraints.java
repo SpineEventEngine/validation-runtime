@@ -123,8 +123,8 @@ public final class ExternalConstraints implements Serializable {
      */
     private static ImmutableSet<ExternalMessageConstraint> constraintsFor(KnownTypes knownTypes) {
         var types = checkNotNull(knownTypes)
-                .asTypeSet()
-                .messageTypes();
+                                 .asTypeSet()
+                                 .messageTypes();
         return constraintsFor(types);
     }
 
@@ -137,7 +137,7 @@ public final class ExternalConstraints implements Serializable {
                 .stream()
                 .filter(new HasExternalConstraint())
                 .map(ExternalConstraints::toConstraint)
-                .collect(toImmutableSet());
+                .collect(ImmutableSet.toImmutableSet());
     }
 
     /**

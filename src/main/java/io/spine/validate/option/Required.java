@@ -50,7 +50,7 @@ public class Required
         extends FieldValidatingOption<Boolean> implements Logging {
 
     static final ImmutableSet<JavaType> CAN_BE_REQUIRED = ImmutableSet.of(
-            MESSAGE, ENUM, STRING, BYTE_STRING
+            JavaType.MESSAGE, JavaType.ENUM, JavaType.STRING, JavaType.BYTE_STRING
     );
 
     /**

@@ -49,7 +49,7 @@ internal class MessageExtensionsTest {
 
         @Test
         fun `throwing 'ValidationException' if not`() {
-            assertThrows<ValidationException> {
+            assertThrows<io.spine.validate.ValidationException> {
                 Meal.getDefaultInstance().checkValid()
             }
         }

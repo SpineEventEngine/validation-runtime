@@ -26,7 +26,6 @@
 
 package io.spine.validate;
 
-import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Range;
@@ -57,7 +56,7 @@ import java.util.Set;
 import java.util.regex.Pattern;
 
 import static com.google.common.base.Preconditions.checkNotNull;
-import static com.google.common.collect.ImmutableList.toImmutableList;
+import static com.google.common.base.Preconditions.checkState;
 import static io.spine.protobuf.Messages.ensureMessage;
 import static io.spine.util.Exceptions.newIllegalStateException;
 import static io.spine.validate.MessageValue.atTopLevel;
@@ -157,7 +156,7 @@ final class MessageValidator implements ConstraintTranslator<Optional<Validation
         violations.addAll(
                 duplicates.stream()
                           .map(duplicate -> violation(constraint, fieldValue, duplicate))
-                          .collect(toImmutableList())
+                          .collect(ImmutableList.toImmutableList())
         );
     }
 
@@ -168,7 +167,7 @@ final class MessageValidator implements ConstraintTranslator<Optional<Validation
         var value = message.valueOf(field);
         var declaration = withField(message, constraint);
         var withFieldName = constraint.optionValue().getWith();
-        Preconditions.checkState(
+        checkState(
                 declaration.isPresent(),
                 "The field `%s` specified in the `(goes).with` option is not found.",
                 withFieldName
