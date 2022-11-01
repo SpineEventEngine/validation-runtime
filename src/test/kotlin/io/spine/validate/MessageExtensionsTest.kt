@@ -34,7 +34,7 @@ import org.junit.jupiter.api.Nested
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 
-@DisplayName("Validation `Message` extensions should")
+@DisplayName("Validation extensions for `Message` should")
 internal class MessageExtensionsTest {
 
     @Nested

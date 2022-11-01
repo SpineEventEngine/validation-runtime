@@ -46,8 +46,7 @@ import static com.google.protobuf.Descriptors.FieldDescriptor.JavaType.STRING;
  * <p>If a {@code required} field is missing, an error is produced.
  */
 @Immutable
-public class Required
-        extends FieldValidatingOption<Boolean> implements Logging {
+public class Required extends FieldValidatingOption<Boolean> implements Logging {
 
     static final ImmutableSet<JavaType> CAN_BE_REQUIRED = ImmutableSet.of(
             MESSAGE, ENUM, STRING, BYTE_STRING

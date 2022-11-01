@@ -26,7 +26,6 @@
 
 package io.spine.validate;
 
-import com.google.common.base.Preconditions;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Range;
@@ -57,6 +56,7 @@ import java.util.Set;
 import java.util.regex.Pattern;
 
 import static com.google.common.base.Preconditions.checkNotNull;
+import static com.google.common.base.Preconditions.checkState;
 import static com.google.common.collect.ImmutableList.toImmutableList;
 import static io.spine.protobuf.Messages.ensureMessage;
 import static io.spine.util.Exceptions.newIllegalStateException;
@@ -156,8 +156,8 @@ final class MessageValidator implements ConstraintTranslator<Optional<Validation
         var duplicates = findDuplicates(fieldValue);
         violations.addAll(
                 duplicates.stream()
-                          .map(duplicate -> violation(constraint, fieldValue, duplicate))
-                          .collect(toImmutableList())
+                        .map(duplicate -> violation(constraint, fieldValue, duplicate))
+                        .collect(toImmutableList())
         );
     }
 
@@ -167,8 +167,9 @@ final class MessageValidator implements ConstraintTranslator<Optional<Validation
         var field = constraint.field();
         var value = message.valueOf(field);
         var declaration = withField(message, constraint);
-        var withFieldName = constraint.optionValue().getWith();
-        Preconditions.checkState(
+        var withFieldName = constraint.optionValue()
+                                      .getWith();
+        checkState(
                 declaration.isPresent(),
                 "The field `%s` specified in the `(goes).with` option is not found.",
                 withFieldName
@@ -207,9 +208,10 @@ final class MessageValidator implements ConstraintTranslator<Optional<Validation
     @Override
     public void visitRequiredField(RequiredFieldConstraint constraint) {
         checkNotNull(constraint);
-        var check = new RequiredFieldCheck(constraint.optionValue(),
-                                           constraint.alternatives(),
-                                           message);
+        var check = new RequiredFieldCheck(
+                constraint.optionValue(),
+                constraint.alternatives(),
+                message);
         var violation = check.perform();
         violation.ifPresent(violations::add);
     }
@@ -305,13 +307,14 @@ final class MessageValidator implements ConstraintTranslator<Optional<Validation
     private static ImmutableSet<?> findDuplicates(FieldValue fieldValue) {
         Set<? super Object> uniques = new HashSet<>();
         ImmutableSet.Builder<? super Object> duplicates = ImmutableSet.builder();
-        fieldValue.values().forEach(potentialDuplicate -> {
-            if (uniques.contains(potentialDuplicate)) {
-                duplicates.add(potentialDuplicate);
-            } else {
-                uniques.add(potentialDuplicate);
-            }
-        });
+        fieldValue.values()
+                  .forEach(potentialDuplicate -> {
+                      if (uniques.contains(potentialDuplicate)) {
+                          duplicates.add(potentialDuplicate);
+                      } else {
+                          uniques.add(potentialDuplicate);
+                      }
+                  });
         return duplicates.build();
     }
 
@@ -361,7 +364,8 @@ final class MessageValidator implements ConstraintTranslator<Optional<Validation
      */
     private static Any toFieldValue(Object violatingValue) {
         if (violatingValue instanceof Descriptors.EnumValueDescriptor) {
-            return TypeConverter.toAny(((Descriptors.EnumValueDescriptor) violatingValue).toProto());
+            return TypeConverter.toAny(
+                    ((Descriptors.EnumValueDescriptor) violatingValue).toProto());
         }
         return TypeConverter.toAny(violatingValue);
     }
