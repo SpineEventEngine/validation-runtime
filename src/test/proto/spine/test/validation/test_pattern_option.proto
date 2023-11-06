@@ -43,13 +43,3 @@ message PatternStringFieldValue {
 message SimpleStringValue {
     string value = 1 [(pattern).regex = "^[A-Za-z ]+$"];
 }
-
-message WithStringValue {
-    SimpleStringValue string_value = 1 [(validate) = true];
-}
-
-message SimpleStringValueConstraint {
-    option (constraint_for) = "spine.test.validation.WithStringValue.string_value";
-
-    string value = 1 [(pattern).regex = "^[0-9 ]+$"];
-}
