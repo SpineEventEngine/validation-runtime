@@ -25,7 +25,8 @@
  */
 
 import io.spine.internal.dependency.AutoService
-import io.spine.internal.dependency.Spine
+import io.spine.internal.dependency.spine.Logging
+import io.spine.internal.dependency.spine.Spine
 
 buildscript {
     standardSpineSdkRepositories()
@@ -46,7 +47,7 @@ dependencies {
     compileOnly(AutoService.annotations)
 
     implementation(Spine.base)
-    implementation(Spine.Logging.lib)
+    implementation(Logging.lib)
 
     testImplementation(Spine.testlib)
 }
