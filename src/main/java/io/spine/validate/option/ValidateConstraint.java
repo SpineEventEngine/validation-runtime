@@ -43,7 +43,7 @@ public final class ValidateConstraint extends FieldConstraint<Boolean> {
 
     @Override
     @SuppressWarnings("deprecation") /* Old validation won't migrate to the new error messages. */
-    public String errorMessage(FieldContext field) {
+    public String formattedErrorMessage(FieldContext field) {
         var option = new IfInvalid();
         var ifInvalid = option.valueOrDefault(field.target());
         return ViolationText.errorMessage(ifInvalid, ifInvalid.getMsgFormat());
