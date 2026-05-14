@@ -1,5 +1,5 @@
 /*
- * Copyright 2024, TeamDev. All rights reserved.
+ * Copyright 2026, TeamDev. All rights reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -30,14 +30,13 @@ package io.spine.validation
  * A template placeholder that can be used in error messages.
  *
  * Enumerates placeholder names that can be used within Protobuf definitions.
- * Each validation option declares the supported placeholders within `options.proto`.
+ * Each validation option declares the supported placeholders. Take a look at
+ * `options.proto` for examples.
  *
- * Important Note: this enum is an exact copy of `io.spine.validation.java.ErrorPlaceholder`.
- * Please keep them in sync. Take a look at docs to the original enum for details.
- *
- * @see TemplateString
+ * The enum is used by the compiler model and Java renderer when validating and rendering
+ * built-in option error messages.
  */
-public enum class RuntimeErrorPlaceholder(public val value: String) {
+public enum class ErrorPlaceholder(public val value: String) {
 
     // Common placeholders.
     FIELD_PATH("field.path"),
@@ -67,3 +66,9 @@ public enum class RuntimeErrorPlaceholder(public val value: String) {
 
     override fun toString(): String = value
 }
+
+@Deprecated(
+    message = "Please use `ErrorPlaceholder` instead.",
+    replaceWith = ReplaceWith("ErrorPlaceholder")
+)
+public typealias RuntimeErrorPlaceholder = ErrorPlaceholder
