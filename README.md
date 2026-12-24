@@ -1,4 +1,5 @@
 [![Ubuntu build][ubuntu-build-badge]][gh-actions]
+[![codecov][codecov-badge]][codecov] &nbsp;
 [![license][license-badge]][license]
 
 # Spine Validation Runtime
@@ -52,6 +53,8 @@ these commits, the numbers of pull requests and issues refer to `validation`.
 
 [docs]: https://spine.io/docs/validation/
 [validation]: https://github.com/SpineEventEngine/validation
+[codecov]: https://codecov.io/gh/SpineEventEngine/validation-runtime
+[codecov-badge]: https://codecov.io/gh/SpineEventEngine/validation-runtime/branch/master/graph/badge.svg
 [license-badge]: https://img.shields.io/badge/license-Apache%20License%202.0-blue.svg?style=flat
 [license]: https://www.apache.org/licenses/LICENSE-2.0
 [gh-actions]: https://github.com/SpineEventEngine/validation-runtime/actions
