@@ -1,4 +1,5 @@
 [![Ubuntu build][ubuntu-build-badge]][gh-actions]
+[![codecov][codecov-badge]][codecov] &nbsp;
 [![license][license-badge]][license]
 
 # Spine Validation Runtime
@@ -14,9 +15,23 @@ the Spine SDK that work with validated messages.
 | Exception              | `ValidationException`                                                       |
 | Markers                | `@Validated`, `@NonValidated`                                               |
 | Custom validators      | `MessageValidator`, `ValidatorRegistry`, `DetectedViolation`                |
-| Entry points           | `Validate.check(message)`, and the extensions `checkValid()` and `copy { }` |
 
 The types belong to the `io.spine.validation` package.
+
+See the [Validation documentation][docs] for the guide to declaring constraints and working
+with validated messages.
+
+## Validating messages
+
+The main entry point is the `build()` method of the builder generated for a message type.
+It validates the message, and throws `ValidationException` if a constraint is violated.
+So, application code normally needs no other calls to run the validation.
+
+The library also has auxiliary entry points, which are rarely called directly:
+
+ * `Validate.check(message)`, and `checkValid()` — its extension function for Kotlin — validate
+   a message that already exists. For example, one created via `buildPartial()`.
+ * `Validate.violationsOf(message)` returns the violations instead of throwing the exception.
 
 ## Gradle dependency
 
@@ -52,6 +67,8 @@ these commits, the numbers of pull requests and issues refer to `validation`.
 
 [docs]: https://spine.io/docs/validation/
 [validation]: https://github.com/SpineEventEngine/validation
+[codecov]: https://codecov.io/gh/SpineEventEngine/validation-runtime
+[codecov-badge]: https://codecov.io/gh/SpineEventEngine/validation-runtime/branch/master/graph/badge.svg
 [license-badge]: https://img.shields.io/badge/license-Apache%20License%202.0-blue.svg?style=flat
 [license]: https://www.apache.org/licenses/LICENSE-2.0
 [gh-actions]: https://github.com/SpineEventEngine/validation-runtime/actions
