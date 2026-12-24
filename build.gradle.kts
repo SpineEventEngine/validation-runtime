@@ -12,43 +12,76 @@
  * and limitations under the License.
  */
 
-@file:Suppress("RemoveRedundantQualifierName")
+@file:Suppress("RemoveRedundantQualifierName") // To prevent IDEA replacing FQN imports.
 
+import io.spine.dependency.build.Ksp
 import io.spine.dependency.lib.AutoService
 import io.spine.dependency.lib.AutoServiceKsp
 import io.spine.dependency.local.Base
 import io.spine.dependency.local.Spine
 import io.spine.dependency.local.TestLib
+import io.spine.gradle.publish.IncrementGuard
+import io.spine.gradle.publish.PublishingRepos
+import io.spine.gradle.publish.spinePublishing
+import io.spine.gradle.repo.standardToSpineSdk
+import io.spine.gradle.report.license.LicenseReporter
+import io.spine.gradle.report.pom.PomGenerator
 
 buildscript {
     standardSpineSdkRepositories()
-    configurations {
-        all {
-            resolutionStrategy {
-                force(
-                    io.spine.dependency.local.Logging.grpcContext,
-                    io.spine.dependency.lib.JetBrainsAnnotations.lib,
-                )
-            }
-        }
+    configurations.all {
+        resolutionStrategy.force(
+            // Make sure we have the right Protobuf Runtime.
+            io.spine.dependency.lib.Protobuf.javaLib,
+            io.spine.dependency.lib.JetBrainsAnnotations.lib,
+            // `spine-base` requests an older snapshot of Reflect, which Gradle ranks
+            // above a milestone of the same release.
+            io.spine.dependency.local.Reflect.lib,
+            io.spine.dependency.local.Logging.grpcContext,
+        )
+    }
+    dependencies {
+        classpath(io.spine.dependency.build.Ksp.run { artifact(gradlePlugin) })
+
+        // For the `io.spine.generated-sources` and `io.spine.descriptor-set-file` plugins.
+        classpath(io.spine.dependency.local.ToolBase.protobufSetupPlugins)
     }
 }
 
+repositories.standardToSpineSdk()
+
+// Apply plugins to make type-safe extension accessors available in this script file.
 plugins {
     module
     `build-proto-model`
-    id("io.spine.generated-sources")
-    id("io.spine.descriptor-set-file")
-    // We use it the KSP plugin via its ID because it's added to the build classpath
-    // in the root project.
-    id("com.google.devtools.ksp")
-    id("maven-publish")
+    `gradle-doctor`
 }
 
-group = Spine.group
+// These plugins come from the `buildscript` classpath of this script,
+// which the `plugins` block does not see.
+apply(plugin = Ksp.id)
+apply(plugin = "io.spine.generated-sources")
+apply(plugin = "io.spine.descriptor-set-file")
 
+apply(from = "$rootDir/version.gradle.kts")
+group = Spine.group
+version = rootProject.extra["versionToPublish"]!!
+apply<IncrementGuard>()
+
+spinePublishing {
+    destinations = with(PublishingRepos) {
+        setOf(
+            cloudArtifactRegistry,
+            gitHub("validation-runtime")
+        )
+    }
+}
+
+// The runtime is used by the libraries of the Spine SDK, which are released before the
+// code generation tools. Because of this, `spine-base` must remain the only production
+// dependency of this project on other Spine artifacts.
 dependencies {
-    ksp(AutoServiceKsp.processor)
+    "ksp"(AutoServiceKsp.processor)
     annotationProcessor(AutoService.processor)
     compileOnly(AutoService.annotations)
 
@@ -56,8 +89,6 @@ dependencies {
 
     testImplementation(TestLib.lib)
 }
-
-forceSpineBase()
 
 // KSP reads the Java sources that the Protobuf tasks write to `generated/<source set>/java`.
 mapOf(
@@ -68,3 +99,10 @@ mapOf(
         dependsOn(generateProto)
     }
 }
+
+dokka {
+    moduleName.set("Validation Runtime")
+}
+
+LicenseReporter.mergeAllReports(project)
+PomGenerator.applyTo(project)
