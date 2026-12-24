@@ -1,0 +1,62 @@
+/*
+ * Copyright 2026 CodeMatters, Lda.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file
+ * except in compliance with the License. You may obtain a copy of the License at
+ *
+ * https://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software distributed under
+ * the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND,
+ * either express or implied. See the License for the specific language governing permissions
+ * and limitations under the License.
+ */
+
+package io.spine.dependency.local
+
+/**
+ * Spine Base module.
+ *
+ * @see <a href="https://github.com/SpineEventEngine/base-libraries">spine-base-libraries</a>
+ */
+@Suppress(
+    "ConstPropertyName" /* We use a custom convention for artifact properties. */,
+    "unused" /* Some subprojects do not use all Base artifacts. */,
+)
+object Base {
+    const val version = "2.0.0-M1"
+    const val versionForBuildScript = "2.0.0-M1"
+    const val group = Spine.group
+    private const val prefix = "spine"
+    const val libModule = "$prefix-base"
+    const val lib = "$group:$libModule:$version"
+    const val libForBuildScript = "$group:$libModule:$versionForBuildScript"
+
+    /**
+     * The Spine Annotations library, which now has its own dependency object.
+     *
+     * @deprecated Use [Annotations.lib] instead.
+     */
+    @Deprecated(
+        "Use `Annotations.lib` instead.",
+        ReplaceWith("Annotations.lib", "io.spine.dependency.local.Annotations"),
+    )
+    const val annotations = Annotations.lib
+
+    /**
+     * The Spine Annotations library of the version for build scripts.
+     *
+     * @deprecated Use [Annotations.libForBuildScript] instead.
+     */
+    @Deprecated(
+        "Use `Annotations.libForBuildScript` instead.",
+        ReplaceWith(
+            "Annotations.libForBuildScript",
+            "io.spine.dependency.local.Annotations"
+        ),
+    )
+    const val annotationsForBuildScript = Annotations.libForBuildScript
+
+    const val environment = "$group:$prefix-environment:$version"
+    const val format = "$group:$prefix-format:$version"
+}
