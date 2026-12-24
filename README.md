@@ -61,12 +61,13 @@ configurations.all {
 
 ## History
 
-The library used to be the `jvm-runtime` module of the [`validation`][validation] repository.
+The library used to be the `jvm-runtime` module of the
+[`validation-compiler`][validation-compiler] repository, which was called `validation` then.
 The commits made there are preserved in the history of this repository. In the messages of
-these commits, the numbers of pull requests and issues refer to `validation`.
+these commits, the numbers of pull requests and issues refer to that repository.
 
 [docs]: https://spine.io/docs/validation/
-[validation]: https://github.com/SpineEventEngine/validation
+[validation-compiler]: https://github.com/SpineEventEngine/validation-compiler
 [codecov]: https://codecov.io/gh/SpineEventEngine/validation-runtime
 [codecov-badge]: https://codecov.io/gh/SpineEventEngine/validation-runtime/branch/master/graph/badge.svg
 [license-badge]: https://img.shields.io/badge/license-Apache%20License%202.0-blue.svg?style=flat
