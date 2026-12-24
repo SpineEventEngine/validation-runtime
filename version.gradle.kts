@@ -15,4 +15,4 @@
 /**
  * The version of the Validation Runtime library to publish.
  */
-extra.set("versionToPublish", "2.0.0-M2-SNAPSHOT.002")
+extra.set("versionToPublish", "2.0.0-M2-SNAPSHOT.003")
